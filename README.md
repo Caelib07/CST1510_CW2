@@ -17,15 +17,15 @@
 
 ## About
 
-Two or three sentences: the problem the app solves, who it is for, and the data set it uses (with its source).
+I made Caelibs Data Set because raw COVID-19 numbers can be confusing and hard to search through on their own. It is built for students, researchers, or anyone who wants an easy way to look up country stats, update records, and ask an AI questions in plain English. All the data—including cases, deaths, and population for 229 countries—comes straight from the disease.sh Open Disease Data API.
 
 ## Features
 
 - **Secure login** – registration and sign-in with bcrypt-hashed passwords
 - **SQLite database** – full CRUD using parameterised queries
 - **Data page** – filters, metrics and charts built with Streamlit
-- **AI chat page** – ask questions about the data using *(name the AI service)*
-- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+- **AI chat page** – ask questions about the data using Groq LLM API
+- **External data** – fetched and loaded automatically from disease.sh API and CSV
 
 ## Tech Stack
 
@@ -36,15 +36,15 @@ Two or three sentences: the problem the app solves, who it is for, and the data 
 | Database | SQLite |
 | Security | bcrypt, Streamlit secrets |
 | Data | pandas, requests |
-| AI | *(e.g. OpenAI / Gemini API)* |
+| AI | Groq API |
 
 ## Getting Started
 
 **Prerequisites:** Python 3.11+ and Git.
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/Caelib07/CST1510_CW2.git
+cd CST1510_CW2
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -68,26 +68,35 @@ API_KEY = "your-key-here"
 3. Add, edit or delete records.
 4. Open the **Chat AI** page to ask questions about the data.
 
-<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+<img src="screenshots/login_page.png" alt="Login page" width="400"> <img src="screenshots/Ai_page.png" alt="Chat AI page" width="400">
 
 ## Project Structure
 
 ```text
 CST1510_CW2/
-├── main.py              # Streamlit entry point (login / home)
+├── main.py              # login / home
+├── auth.py              # CLI login
 ├── pages/
-│   ├── 1_Data.py        # Data dashboard and CRUD
-│   └── 2_Chat_AI.py     # AI chat assistant
+│   ├── 1_Data.py        # data table
+│   ├── 2_Dashboard.py   # charts
+│   ├── 3_Manage.py      # add/edit/delete
+│   └── 4_Ask_AI.py      # AI chat
 ├── app_model/
-│   ├── db.py            # Database connection
-│   ├── schema.py        # Table definitions
-│   ├── users.py         # User registration and login
-│   └── records.py       # CRUD functions for records
-├── DATA/                # Raw data and SQLite file
-├── fetch_data.py        # Downloads data from the source
-├── load_data.py         # Cleans data and loads it into SQLite
+│   ├── __init__.py
+│   ├── db.py            # DB connection
+│   ├── schema.py        # tables
+│   ├── users.py         # auth
+│   ├── records.py       # CRUD
+│   ├── session.py       # session state
+│   └── ai.py            # AI logic
+├── tests/
+│   └── test_project.py  # tests
+├── DATA/                # CSV and DB
+├── screenshots/
+├── fetch_data.py        # API fetch
+├── load_data.py         # load to DB
 ├── .streamlit/
-│   └── secrets.toml     # API keys (not committed)
+│   └── secrets.toml     # API key
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -112,11 +121,11 @@ To deploy on **Streamlit Community Cloud**:
 
 ## Author
 
-**Caelib Kisa-Dhadwal** · M01120441 · [GitHub](https://github.com/your-username)
+**Caelib Kisa-Dhadwal** · M01120441 · [GitHub]https://github.com/Caelib07)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
-- **Data:** *name and link to the data source*
+- **Data:** [disease.sh Open Disease Data API](https://disease.sh/v3/covid-19/countries)
 - **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** Not used
+- **Generative AI:**Not used
