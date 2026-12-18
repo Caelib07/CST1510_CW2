@@ -2,7 +2,7 @@
 
 # Caelib's Data Sheet
 
-**This Data Set is an interactive Streamlit web application that lets people, visualize, manage, and query global COVID-19 country statistics with an integrated AI assistant.**
+**This Data Set is an interactive Streamlit web application that lets people visualize, manage, and query global COVID-19 country statistics with an integrated AI assistant.**
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
@@ -17,7 +17,7 @@
 
 ## About
 
-I made Caelibs Data Set because raw COVID-19 numbers can be confusing and hard to search through on their own. It is built for students, researchers, or anyone who wants an easy way to look up country stats, update records, and ask an AI questions in plain English. All the data—including cases, deaths, and population for 229 countries—comes straight from the disease.sh Open Disease Data API.
+I made Caelib's Data Set because raw COVID-19 numbers can be confusing and hard to search through on their own. It is built for students, researchers, or anyone who wants an easy way to look up country stats, update records, and ask an AI questions in plain English. All the data—including cases, deaths, and population for 229 countries—comes straight from the disease.sh Open Disease Data API.
 
 ## Features
 
@@ -121,11 +121,11 @@ To deploy on **Streamlit Community Cloud**:
 
 ## Author
 
-**Caelib Kisa-Dhadwal** · M01120441 · [GitHub]https://github.com/Caelib07)
+**Caelib Kisa-Dhadwal** · M01120441 · [GitHub](https://github.com/Caelib07)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
 - **Data:** [disease.sh Open Disease Data API](https://disease.sh/v3/covid-19/countries)
 - **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:**Not used
+- **Generative AI:** Used for debugging errors (e.g., pytest imports) and sorting out formatting issues that i came across for my images etc. all code was checked and run manually.
